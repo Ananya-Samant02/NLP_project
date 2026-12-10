@@ -1,0 +1,113 @@
+# ============================================================
+# Project Configuration
+# Explainable Fake News Detection System
+# NorthCap University — Semester 7 NLP Project
+# ============================================================
+
+project:
+  name: "Explainable Fake News Detection System"
+  version: "1.0.0"
+  seed: 42
+
+# ── Data ────────────────────────────────────────────────────
+data:
+  # Hugging Face dataset identifiers (downloaded automatically)
+  welfake_hf_name: "davanstrien/WELFake"
+  liar_hf_name: "ucsbai/liar"
+
+  # Raw save paths (relative to project root)
+  welfake_raw: "data/raw/welfake.csv"
+  liar_raw: "data/raw/liar.tsv"
+
+  # Processed split paths
+  train_path: "data/processed/train.csv"
+  val_path: "data/processed/val.csv"
+  test_path: "data/processed/test.csv"
+
+  # Subset sizes (use null for full dataset)
+  # Tuned for CPU-only laptop (8 GB RAM, Intel Core i5/i7)
+  train_sample_size: 16000      # samples used for TF-IDF baseline training
+  val_sample_size: 2000
+  test_sample_size: 2000
+  distilbert_train_size: 4000   # reduced for CPU — ~20-30 min training time
+  distilbert_val_size: 500
+
+  # Split ratios (applied before sampling)
+  test_size: 0.1
+  val_size: 0.1
+
+  # Text column names in processed CSVs
+  text_col: "text"
+  label_col: "label"
+
+  # Max input characters allowed from user (UI safety)
+  max_input_chars: 5000
+
+# ── Preprocessing ────────────────────────────────────────────
+preprocessing:
+  lowercase: true
+  remove_urls: true
+  remove_html: true
+  remove_punctuation: true
+  remove_numbers: false
+  remove_stopwords: true
+  stemming: false
+  min_token_length: 2
+  max_text_length: 512
+  # Converts ALL-CAPS words → caps_WORD and !!! → exclam token
+  # so TF-IDF can learn from these strong fake-news signals.
+  preserve_caps_signals: true
+
+# ── Baseline Model (TF-IDF + Logistic Regression) ───────────
+baseline:
+  # TF-IDF
+  tfidf_max_features: 50000
+  tfidf_ngram_min: 1
+  tfidf_ngram_max: 2
+  tfidf_sublinear_tf: true
+  tfidf_min_df: 2
+  tfidf_max_df: 0.95
+
+  # Logistic Regression
+  lr_C: 1.0
+  lr_max_iter: 1000
+  lr_class_weight: "balanced"
+  lr_solver: "lbfgs"
+
+  # Artifact paths
+  vectorizer_path: "artifacts/vectorizers/tfidf_vectorizer.joblib"
+  model_path: "artifacts/models/baseline_lr.joblib"
+  metrics_path: "artifacts/metrics/baseline_metrics.json"
+
+# ── DistilBERT Model ─────────────────────────────────────────
+distilbert:
+  model_name: "distilbert-base-uncased"
+  num_labels: 2
+  max_length: 64            # reduced from 128 — halves compute per batch on CPU
+  batch_size: 8             # reduced from 16 — fits safely in 8 GB RAM
+  num_epochs: 2             # reduced from 3 — saves ~15 min on CPU, still fine-tunes well
+  learning_rate: 2.0e-5
+  warmup_steps: 50          # scaled down with epoch count
+  weight_decay: 0.01
+  fp16: false               # CPU does not support fp16
+
+  # Artifact paths
+  model_dir: "artifacts/models/distilbert_finetuned"
+  metrics_path: "artifacts/metrics/distilbert_metrics.json"
+
+# ── Explainability ────────────────────────────────────────────
+explainability:
+  lime_num_features: 10     # top features to show
+  lime_num_samples: 500     # perturbation samples (higher = slower but more accurate)
+  explanation_save_dir: "artifacts/explanations"
+
+# ── Evaluation ────────────────────────────────────────────────
+evaluation:
+  confusion_matrix_path: "artifacts/metrics/confusion_matrices.png"
+  report_path: "artifacts/metrics/evaluation_report.json"
+  comparison_path: "artifacts/metrics/model_comparison.json"
+
+# ── Logging ───────────────────────────────────────────────────
+logging:
+  log_dir: "logs"
+  log_level: "INFO"         # DEBUG for verbose output

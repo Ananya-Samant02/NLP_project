@@ -1,0 +1,221 @@
+{
+  "model": "TF-IDF + Logistic Regression",
+  "using_fallback_data": false,
+  "training_samples": 16000,
+  "training_time_seconds": 30.69,
+  "inference_time_ms_per_sample": 0.8111,
+  "validation": {
+    "accuracy": 0.9465,
+    "precision": 0.9466290758029071,
+    "recall": 0.9465,
+    "f1": 0.9464961343457065,
+    "confusion_matrix": [
+      [
+        938,
+        62
+      ],
+      [
+        45,
+        955
+      ]
+    ]
+  },
+  "test": {
+    "accuracy": 0.937,
+    "precision": 0.9372956118335996,
+    "recall": 0.937,
+    "f1": 0.9369893512003529,
+    "classification_report": "              precision    recall  f1-score   support\n\n        FAKE       0.95      0.92      0.94      1000\n        REAL       0.93      0.95      0.94      1000\n\n    accuracy                           0.94      2000\n   macro avg       0.94      0.94      0.94      2000\nweighted avg       0.94      0.94      0.94      2000\n",
+    "confusion_matrix": [
+      [
+        924,
+        76
+      ],
+      [
+        50,
+        950
+      ]
+    ]
+  },
+  "top_features": {
+    "real": [
+      [
+        "via",
+        7.163682243621687
+      ],
+      [
+        "exclam",
+        6.773966889068073
+      ],
+      [
+        "video",
+        5.602171752885668
+      ],
+      [
+        "us",
+        5.133621901106824
+      ],
+      [
+        "image",
+        4.852767545250462
+      ],
+      [
+        "questmark",
+        4.649490773386849
+      ],
+      [
+        "october",
+        4.575083370885714
+      ],
+      [
+        "featured image",
+        4.43176744912591
+      ],
+      [
+        "hillary",
+        4.333431328766881
+      ],
+      [
+        "featured",
+        4.223545123570219
+      ],
+      [
+        "image via",
+        3.8464498308484645
+      ],
+      [
+        "caps_video",
+        3.8242784539052805
+      ],
+      [
+        "caps_video video",
+        3.8242784539052805
+      ],
+      [
+        "november",
+        3.42471434175341
+      ],
+      [
+        "twitter com",
+        3.2594929819251264
+      ],
+      [
+        "getty",
+        2.973108973875761
+      ],
+      [
+        "caps_the",
+        2.9265974142663613
+      ],
+      [
+        "america",
+        2.875228692724355
+      ],
+      [
+        "getty images",
+        2.860929686411103
+      ],
+      [
+        "watch",
+        2.7603408232655275
+      ]
+    ],
+    "fake": [
+      [
+        "reuters",
+        -12.558312360749435
+      ],
+      [
+        "said",
+        -10.148730293635817
+      ],
+      [
+        "breitbart",
+        -8.63064224840857
+      ],
+      [
+        "york times",
+        -5.560903588975385
+      ],
+      [
+        "president donald",
+        -4.928881363078085
+      ],
+      [
+        "york",
+        -4.378701054675167
+      ],
+      [
+        "washington reuters",
+        -4.338466125230082
+      ],
+      [
+        "new york",
+        -4.207412569398021
+      ],
+      [
+        "caps_washington",
+        -4.194155300524165
+      ],
+      [
+        "caps_washington washington",
+        -4.194155300524165
+      ],
+      [
+        "mr",
+        -3.899806168136606
+      ],
+      [
+        "times",
+        -3.8549570007119853
+      ],
+      [
+        "monday",
+        -3.6008014731146782
+      ],
+      [
+        "friday",
+        -3.5165118487364637
+      ],
+      [
+        "follow",
+        -3.3818514200740437
+      ],
+      [
+        "thursday",
+        -3.285676364663761
+      ],
+      [
+        "tuesday",
+        -3.2401671882438636
+      ],
+      [
+        "new",
+        -3.023717894113404
+      ],
+      [
+        "ms",
+        -2.925752572246377
+      ],
+      [
+        "wednesday",
+        -2.9117275420449524
+      ]
+    ]
+  },
+  "config": {
+    "tfidf_max_features": 50000,
+    "tfidf_ngram_min": 1,
+    "tfidf_ngram_max": 2,
+    "tfidf_sublinear_tf": true,
+    "tfidf_min_df": 2,
+    "tfidf_max_df": 0.95,
+    "lr_C": 1.0,
+    "lr_max_iter": 1000,
+    "lr_class_weight": "balanced",
+    "lr_solver": "lbfgs",
+    "vectorizer_path": "artifacts/vectorizers/tfidf_vectorizer.joblib",
+    "model_path": "artifacts/models/baseline_lr.joblib",
+    "metrics_path": "artifacts/metrics/baseline_metrics.json"
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "model": "DistilBERT (fine-tuned)",
+  "base_model": "distilbert-base-uncased",
+  "using_fallback_data": false,
+  "training_samples": 4000,
+  "total_training_time_minutes": 44.89,
+  "inference_time_ms_per_sample": 59.4033,
+  "best_epoch": 2,
+  "training_history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.3099,
+      "val_loss": 0.2335,
+      "val_accuracy": 0.932,
+      "val_f1": 0.9319,
+      "epoch_time_s": 1416.8
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.1661,
+      "val_loss": 0.2068,
+      "val_accuracy": 0.944,
+      "val_f1": 0.944,
+      "epoch_time_s": 1274.3
+    }
+  ],
+  "test": {
+    "accuracy": 0.938,
+    "precision": 0.939582496989161,
+    "recall": 0.938,
+    "f1": 0.9379441497347614,
+    "confusion_matrix": [
+      [
+        908,
+        92
+      ],
+      [
+        32,
+        968
+      ]
+    ],
+    "classification_report": "              precision    recall  f1-score   support\n\n        FAKE       0.97      0.91      0.94      1000\n        REAL       0.91      0.97      0.94      1000\n\n    accuracy                           0.94      2000\n   macro avg       0.94      0.94      0.94      2000\nweighted avg       0.94      0.94      0.94      2000\n"
+  },
+  "config": {
+    "model_name": "distilbert-base-uncased",
+    "num_labels": 2,
+    "max_length": 64,
+    "batch_size": 8,
+    "num_epochs": 2,
+    "learning_rate": 2e-05,
+    "warmup_steps": 50,
+    "weight_decay": 0.01,
+    "fp16": false,
+    "model_dir": "artifacts/models/distilbert_finetuned",
+    "metrics_path": "artifacts/metrics/distilbert_metrics.json"
+  }
+}

@@ -1,0 +1,93 @@
+# ============================================================
+# .gitignore — Explainable Fake News Detection System
+# ============================================================
+
+# ── Python ───────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyo
+*.pyd
+.Python
+*.egg
+*.egg-info/
+dist/
+build/
+eggs/
+parts/
+var/
+sdist/
+develop-eggs/
+.installed.cfg
+lib/
+lib64/
+*.so
+
+# ── Virtual environments ──────────────────────────────────────
+.venv/
+venv/
+env/
+ENV/
+.env_backup
+
+# ── Secrets ───────────────────────────────────────────────────
+.env
+# Keep .env.example — it has no secrets
+
+# ── Jupyter ───────────────────────────────────────────────────
+.ipynb_checkpoints/
+*.ipynb_checkpoints
+
+# ── Large data files ──────────────────────────────────────────
+data/raw/
+data/processed/
+data/external/
+# Keep data directory itself (tracked via .gitkeep)
+
+# ── Large model artifacts ─────────────────────────────────────
+artifacts/models/
+artifacts/vectorizers/
+# Keep metrics and explanations (small JSON/PNG files are fine to commit)
+# artifacts/metrics/   ← DO commit these (small)
+# artifacts/explanations/ ← DO commit these (small)
+
+# ── Hugging Face cache ────────────────────────────────────────
+.hf_cache/
+~/.cache/huggingface/
+
+# ── Logs ──────────────────────────────────────────────────────
+logs/
+*.log
+
+# ── OS files ──────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*.swo
+*~
+
+# ── IDE ───────────────────────────────────────────────────────
+.idea/
+.vscode/
+*.code-workspace
+
+# ── Coverage / testing ────────────────────────────────────────
+.coverage
+.pytest_cache/
+htmlcov/
+.tox/
+
+# ── Temporary ─────────────────────────────────────────────────
+*.tmp
+*.temp
+tmp/
+temp/
+
+# ── Project report (academic submission — not for repository) ──
+PROJECT_REPORT.md
+
+# ── Personal presentation and document files ──────────────────
+*.docx
+*.pptx
+*.pdf

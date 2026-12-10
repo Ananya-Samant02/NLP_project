@@ -1,0 +1,59 @@
+{
+  "_comment": "Classroom demonstration examples. These are used ONLY in Demo Mode. The normal detection page always uses the trained ML model. These examples are labelled with their EXPECTED category for demonstration purposes — the actual trained model may give slightly different results depending on its training run.",
+  "examples": [
+    {
+      "id": 1,
+      "title": "Credible Policy Announcement",
+      "text": "The government announced a new infrastructure spending plan worth $2 billion, aiming to repair roads and bridges in rural areas. The policy was confirmed by the Ministry of Transport in an official press release.",
+      "expected_label": "REAL",
+      "expected_confidence_range": "High",
+      "explanation_note": "Formal language, specific figures, official source reference — features commonly associated with real news.",
+      "category": "policy"
+    },
+    {
+      "id": 2,
+      "title": "Sensationalist Health Misinformation",
+      "text": "SHOCKING: Scientists CONFIRM that drinking bleach cures all diseases! Big Pharma does NOT want you to know this secret remedy that THEY have been hiding for decades!!!",
+      "expected_label": "FAKE",
+      "expected_confidence_range": "High",
+      "explanation_note": "All-caps words, excessive punctuation, conspiracy framing, implausible medical claim — strong indicators of misinformation.",
+      "category": "health"
+    },
+    {
+      "id": 3,
+      "title": "Scientific Research Report",
+      "text": "Researchers at Johns Hopkins University published a peer-reviewed study in the journal Nature Medicine showing that a new vaccine candidate reduced infection rates by 78% in clinical trials involving 5,000 participants.",
+      "expected_label": "REAL",
+      "expected_confidence_range": "High",
+      "explanation_note": "Named institution, peer-review mention, specific statistics, credible journal — typical real-news features.",
+      "category": "science"
+    },
+    {
+      "id": 4,
+      "title": "Political Conspiracy Claim",
+      "text": "BREAKING: Secret documents EXPOSE that the entire election was rigged by deep state operatives working with foreign governments. Patriots must ACT NOW before it is too late to save democracy from these globalist elites!",
+      "expected_label": "FAKE",
+      "expected_confidence_range": "High",
+      "explanation_note": "Urgency language, unverified 'secret documents', conspiracy terminology, calls to action — common fake-news patterns.",
+      "category": "politics"
+    },
+    {
+      "id": 5,
+      "title": "Economic News Report",
+      "text": "The Federal Reserve raised interest rates by 25 basis points on Wednesday, citing continued concerns about inflation. Fed Chair Jerome Powell stated that further adjustments would depend on upcoming economic data.",
+      "expected_label": "REAL",
+      "expected_confidence_range": "High",
+      "explanation_note": "Specific institution, named official, precise financial data, measured language — hallmarks of credible financial reporting.",
+      "category": "economics"
+    },
+    {
+      "id": 6,
+      "title": "Celebrity Misinformation",
+      "text": "You won't BELIEVE what this famous actress said about the government!! She revealed the TRUTH that mainstream media is hiding from you. Share this before it gets DELETED!!!",
+      "expected_label": "FAKE",
+      "expected_confidence_range": "High",
+      "explanation_note": "Clickbait phrasing, suppression narrative, urgency to share — classic fake-news viral mechanics.",
+      "category": "entertainment"
+    }
+  ]
+}

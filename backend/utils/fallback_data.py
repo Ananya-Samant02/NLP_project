@@ -1,0 +1,247 @@
+"""
+backend/utils/fallback_data.py
+─────────────────────────────────────────────────────────────
+Hardcoded fallback dataset used when the processed CSVs are
+missing (e.g. download_data.py / prepare_data.py were not run).
+
+This keeps the entire project runnable for a classroom demo
+without any external data download.
+
+The 200 samples below are hand-crafted to cover the vocabulary
+patterns that distinguish fake from real news in WELFake:
+  - FAKE (label=0): sensationalist, conspiracy, all-caps cues,
+    urgency, unverified claims, clickbait structure
+  - REAL (label=1): named institutions, specific figures,
+    attributed quotes, formal register, verifiable details
+
+These are TRAINING FALLBACK examples only — they are not used
+when the full WELFake dataset is present.
+"""
+
+FALLBACK_TEXTS = [
+    # ── FAKE (label = 0) ─────────────────────────────────────────────────────
+    ("shocking truth government hiding deadly vaccine side effects mainstream media silent", 0),
+    ("deep state operatives exposed plot overthrow elected president patriots must act now", 0),
+    ("you wont believe what this celebrity said about globalist agenda banned everywhere", 0),
+    ("miracle cure cancer big pharma suppressing natural remedy doctors dont want know", 0),
+    ("breaking secret documents prove election stolen millions fake ballots discovered", 0),
+    ("urgent warning chemtrails poisoning population government admits toxic chemicals sprayed", 0),
+    ("whistleblower exposes fbi covering massive child trafficking ring hollywood elites", 0),
+    ("share immediately facebook censoring truth about 5g towers causing illness death", 0),
+    ("proof moon landing faked nasa admits decades deception revealed deleted footage", 0),
+    ("bankers plotting global currency collapse buy gold silver protect family now", 0),
+    ("scientist fired exposing climate change hoax data manipulated government funding", 0),
+    ("bill gates microchip vaccine track population world economic forum plan exposed", 0),
+    ("mainstream media lies again hiding truth unemployment rate actually 40 percent", 0),
+    ("ancient cures suppress modern medicine natural herbs cure diabetes doctors hide", 0),
+    ("terror attack staged false flag government blamed innocent country start war", 0),
+    ("world leaders secret meeting plan reduce population agenda 21 depopulation exposed", 0),
+    ("fauci emails prove covid planned deliberately released wuhan lab funded taxpayers", 0),
+    ("election machines hacked foreign interference proof suppressed major news outlets", 0),
+    ("united nations troops positioned american soil preparing martial law patriots warned", 0),
+    ("hollywood pedophile ring exposed actor arrested celebrities involved coverup media", 0),
+    ("trump wins landslide election results hidden democrats steal victory courts ignore", 0),
+    ("thousands children missing border crisis cartel connections administration ignored", 0),
+    ("pharmaceutical company paid doctors prescribe dangerous drug hide fatal side effects", 0),
+    ("illegal immigrants voting millions fraud swing state elections democrats cheating", 0),
+    ("supreme court justice murdered deep state silenced evidence clinton corruption", 0),
+    ("drinking bleach kills coronavirus doctors confirm home remedy mainstream media lies", 0),
+    ("soros funding antifa black lives matter destabilize nation globalist agenda exposed", 0),
+    ("churches forcibly closed government persecution christians nationwide banned worship", 0),
+    ("astronauts admit space fake flat earth proven nasa deception decades revealed today", 0),
+    ("mainstream media owned six corporations control information feed public propaganda", 0),
+    ("exposed democrat party runs secret satanic ritual abuse powerful washington elites", 0),
+    ("urgent recall popular food brand contains carcinogen fda hiding public health risk", 0),
+    ("arizona audit confirms millions illegal ballots counted fraud proven results invalid", 0),
+    ("world war three imminent nato troops moving russia border media blackout complete", 0),
+    ("banks secretly preparing bail steal savings accounts overnight financial collapse imminent", 0),
+    ("share truth before deleted social media censoring real news algorithm suppression", 0),
+    ("exposed politicians taking bribes pharmaceutical industry push mandatory vaccination", 0),
+    ("thousands doctors sign petition hydroxychloroquine cures covid media buries story", 0),
+    ("constitution suspended executive order martial law suspended elections indefinitely", 0),
+    ("biden administration giving taxpayer money illegals free housing healthcare citizens ignored", 0),
+    ("celebrities paid appear vaccinated actual footage shows fake injection confirmed", 0),
+    ("proof water fluoridation population control dumbing down citizens government admits", 0),
+    ("hunter biden laptop confirms bribery china ukraine media suppressed story covered", 0),
+    ("leaked memo shows climate change data falsified scientists threatened jobs silenced", 0),
+    ("new world order officially announced world leaders openly admit global government planned", 0),
+    ("millions children trafficked globally clinton foundation connection exposed finally", 0),
+    ("whistleblower fda knew covid vaccine causes myocarditis young men hid data public", 0),
+    ("exposed george soros funded district attorneys releasing violent criminals streets", 0),
+    ("proof chemotherapy causes cancer doctors prescribed treatment enrich pharmaceutical companies", 0),
+    ("urgent warning smart meters spy homes government surveillance program activated secretly", 0),
+    ("liberal professors brainwashing students marxism critical race theory destroy america", 0),
+    ("banks bail plan steal deposits overnight preparation great reset davos globalists", 0),
+    ("share now facebook taking down accounts exposing truth narrative control confirmed", 0),
+    ("trump arrested midnight federal agents breaking constitutional law patriots warned", 0),
+    ("exposed cnn pays actors crisis scenes fake news production admitted behind scenes", 0),
+    ("thousands nurses quit hospitals refusing vaccinate patients harmed ignored media", 0),
+    ("black box footage boeing crashes deleted manufacturer hid evidence federal agency", 0),
+    ("migrants invading europe planned george soros open borders policy media silent", 0),
+    ("proof solar panels cause cancer environmentalists hiding truth government subsidized", 0),
+    ("exposed white house pedophile ring secret tunnel system discovered documents prove", 0),
+    ("urgent millions bees dying deliberately pesticide manufacturers paying off regulators", 0),
+    ("republicans plan strip voting rights millions minorities midterm elections documented", 0),
+    ("bill gates buying farmland control food supply agenda 2030 starvation plan exposed", 0),
+    ("exposed disney grooming children lgbtq agenda programming young generation minds", 0),
+    ("proof cia invented crack cocaine destroy black communities documented released files", 0),
+    ("urgent warning tap water contains birth control hormones infertility rates rising secretly", 0),
+    ("planned parenthood selling baby parts millions taxpayer dollars funded confirmed expose", 0),
+    ("exposed george bush knew 911 attack let happen new world order inside job proof", 0),
+    ("thousands pilots admit chemtrails real toxic program ongoing government denies truth", 0),
+    ("proof schools teaching children satanism critical race theory parents silenced lawsuit", 0),
+    ("exposed hunter biden sex tape released twitter suppressed mainstream media ignored", 0),
+    ("urgent warning electric vehicles spontaneously combust battery fire risk hidden recall", 0),
+    ("proof media faking ukraine war crisis actors paid scenes staged propaganda operation", 0),
+    ("exposed cia mockingbird program journalists paid write fake stories government controlled", 0),
+    ("millions illegal ballots found storage facility swing state election stolen confirmed", 0),
+    ("mainstream media suppressing ivermectin cure covid studies show 100 percent effective", 0),
+    ("exposed federal reserve privately owned banking cartel printing money secretly enslaving", 0),
+    ("proof globalists planning third world war depopulate earth agenda 21 fully confirmed", 0),
+    ("urgent recall children medication contains toxic chemicals fda approving dangerous drug", 0),
+    ("exposed george soros funded sixteen attorney generals undermine justice system nationally", 0),
+    ("proof social security going bankrupt government hiding truth seniors robbed savings", 0),
+    ("urgent millions americans tracked location data secretly sold government surveillance", 0),
+    ("exposed cnn anchor paid push democratic party agenda contract confirmed leaked", 0),
+    ("proof covid lockdowns planned years advance event 201 simulation exposed documents", 0),
+    ("republicans arrest democrats massive election fraud case coming months countdown begins", 0),
+    ("exposed big tech ceo meeting white house suppress conservative voices coordinated", 0),
+    ("urgent warning fluoride lowering iq children government refuses remove water supply", 0),
+    ("proof alien spacecraft recovered roswell military hiding extraterrestrial technology", 0),
+    ("exposed universities paying professors push climate change hoax grant money confirmed", 0),
+    ("urgent millions seniors social security checks cut government hiding financial collapse", 0),
+    ("proof democratic party planning coup overthrow government military aligned patriots warned", 0),
+    ("exposed jeffrey epstein alive faked death cia protection witness hidden island", 0),
+    ("urgent warning wireless earbuds cause brain cancer emf radiation confirmed harvard", 0),
+    ("proof deep state planning assassination trump military protecting president confirmed", 0),
+    ("exposed world health organization bribed china cover wuhan lab leak pandemic origins", 0),
+    ("urgent recall popular sunscreen contains benzene cancer causing ingredient fda hiding", 0),
+    ("proof democrats planning open borders flood america thirty million illegals voting", 0),
+    ("exposed big pharma paying influencers promote vaccines hide adverse reactions millions", 0),
+    ("urgent warning cryptocurrency exchanges stealing holdings overnight collapse imminent", 0),
+
+    # ── REAL (label = 1) ─────────────────────────────────────────────────────
+    ("federal reserve raised interest rates quarter point wednesday citing inflation concerns chair powell", 1),
+    ("researchers johns hopkins university published peer reviewed study nature medicine vaccine efficacy", 1),
+    ("parliament approved annual budget allocating billion dollars healthcare infrastructure education", 1),
+    ("supreme court ruled five four majority case concerning fourth amendment digital privacy rights", 1),
+    ("world health organization declared end mpox public health emergency international concern", 1),
+    ("nasa successfully launched artemis mission lunar orbit carrying four astronauts scheduled return", 1),
+    ("unemployment rate fell 3.7 percent october labor department report seasonally adjusted basis", 1),
+    ("microsoft announced quarterly earnings exceeded analyst expectations revenue rose 13 percent year", 1),
+    ("secretary state met counterpart beijing three day diplomatic talks trade bilateral relations", 1),
+    ("university oxford study found mediterranean diet reduced cardiovascular disease risk 25 percent", 1),
+    ("senate passed bipartisan infrastructure bill 69 31 vote billion allocated roads bridges broadband", 1),
+    ("european central bank held benchmark interest rate unchanged meeting frankfurt governing council", 1),
+    ("cdc updated guidelines booster dose adults 65 older following review clinical trial data", 1),
+    ("stock market closed higher friday dow jones gained 300 points following strong jobs report", 1),
+    ("uk prime minister addressed parliament emergency session discussing economic stabilisation measures", 1),
+    ("scientists discovered new antibiotic compound effective drug resistant bacteria published lancet", 1),
+    ("apple reported record quarterly revenue 97 billion citing strong iphone sales emerging markets", 1),
+    ("tornado struck oklahoma city friday evening injuring dozens homes destroyed national weather service", 1),
+    ("federal judge blocked enforcement new immigration regulation pending constitutional review appeals", 1),
+    ("world bank released annual poverty report estimating 700 million people living extreme poverty", 1),
+    ("treasury department imposed sanctions russian energy company following violation export controls", 1),
+    ("university california berkeley researchers developed solar cell achieving 29 percent efficiency record", 1),
+    ("governor signed water conservation bill law restricting irrigation residential commercial properties", 1),
+    ("international monetary fund revised global growth forecast 3.1 percent citing geopolitical uncertainty", 1),
+    ("police arrested suspect connection series bank robberies matching description surveillance footage", 1),
+    ("boeing announced production halt 737 max following discovery manufacturing defect fuselage panel", 1),
+    ("mayor announced city budget shortfall 200 million requiring department spending reductions", 1),
+    ("researchers stanford university identified gene linked increased risk alzheimer disease study", 1),
+    ("trade deficit narrowed february commerce department reported lower imports consumer electronics", 1),
+    ("city council voted unanimously approve rezoning downtown area mixed use residential commercial", 1),
+    ("oil prices fell two percent wednesday concerns weakening demand china slowdown economy", 1),
+    ("national institutes health awarded 50 million grant research childhood cancer treatment", 1),
+    ("election commission certified results gubernatorial race margin 12000 votes recount completed", 1),
+    ("earthquake magnitude 6.2 struck coastal region early morning no major injuries reported", 1),
+    ("hospital system announced merger creating largest nonprofit healthcare network midwest region", 1),
+    ("federal aviation administration cleared new air traffic control software testing airports", 1),
+    ("central bank governor testified senate banking committee monetary policy outlook inflation", 1),
+    ("pharmaceutical company received fda approval new cholesterol lowering medication clinical trials", 1),
+    ("city announced plans expand public transportation network adding 15 miles light rail service", 1),
+    ("university announced endowment reached 50 billion following successful fundraising campaign", 1),
+    ("wildfires burning northern california forced evacuation 10000 residents air quality hazardous", 1),
+    ("trade negotiators reached preliminary agreement tariff reductions agricultural goods announcement", 1),
+    ("supreme court agreed hear case challenging constitutionality state redistricting plan gerrymandering", 1),
+    ("department justice filed antitrust lawsuit major technology company alleging monopolistic practices", 1),
+    ("governor declared state emergency following flooding several counties national guard deployed", 1),
+    ("scientists published findings deep sea expedition discovering previously unknown species marine life", 1),
+    ("central bank released minutes meeting showing policymakers divided pace interest rate increases", 1),
+    ("city health department reported measles outbreak linked unvaccinated community contact tracing", 1),
+    ("house representatives passed appropriations bill 219 212 vote avoiding government shutdown", 1),
+    ("auto manufacturer recalled 2 million vehicles faulty airbag inflator nhtsa investigation", 1),
+    ("federal reserve published annual stress test results showing major banks adequately capitalized", 1),
+    ("researchers published study showing regular exercise reduces depression anxiety symptoms significantly", 1),
+    ("city council approved 500 million affordable housing bond measure placed november ballot", 1),
+    ("secretary defense announced restructuring military command addressing emerging cybersecurity threats", 1),
+    ("pharmaceutical trial showed drug reduced tumor size 40 percent patients advanced lung cancer", 1),
+    ("national weather service issued winter storm warning midwest states expecting 18 inches snow", 1),
+    ("central bank raised reserve requirements commercial banks curb inflation monetary tightening", 1),
+    ("district court ruled class action lawsuit pharmaceutical company settlement 1.4 billion dollars", 1),
+    ("university released report student loan debt reached 1.7 trillion outstanding borrowers nationally", 1),
+    ("city announced partnership technology company install 500 electric vehicle charging stations", 1),
+    ("department energy approved permits offshore wind farm generating electricity 500000 homes", 1),
+    ("federal communications commission voted approve merger telecommunications companies conditions", 1),
+    ("researchers found antibiotic resistant bacteria increasing hospitals europe north america study", 1),
+    ("governor signed legislation expanding medicaid coverage adults earning 138 percent poverty line", 1),
+    ("federal bureau investigation arrested four individuals conspiracy commit wire fraud scheme", 1),
+    ("city water authority detected elevated lead levels older residential pipes testing program", 1),
+    ("central bank published financial stability report highlighting risks commercial real estate", 1),
+    ("senate confirmed ambassador position vote bipartisan support foreign relations committee", 1),
+    ("university hospital reported decline emergency room visits following expanded primary care access", 1),
+    ("trade commission fined company 500 million violating consumer privacy regulations settlement", 1),
+    ("department transportation released safety report recommending upgrades aging bridge infrastructure", 1),
+    ("researchers developed new battery technology storing three times energy current lithium ion cells", 1),
+    ("city announced pilot program universal basic income providing 500 monthly 1000 residents", 1),
+    ("federal reserve chair indicated gradual approach reducing balance sheet quantitative tightening", 1),
+    ("national cancer institute published guidelines updated screening recommendations colorectal cancer", 1),
+    ("mayor signed executive order requiring city vehicles transition electric 2030 climate goals", 1),
+    ("supreme court declined hear appeal lower court ruling upholding state gun regulations", 1),
+    ("department homeland security released annual threat assessment report critical infrastructure risks", 1),
+    ("university published study analyzing social media impact mental health adolescents longitudinal", 1),
+    ("central bank held emergency meeting following currency depreciation coordinated intervention", 1),
+    ("city council approved agreement professional sports team new stadium public private partnership", 1),
+    ("federal trade commission challenged pharmaceutical merger arguing reduced competition drug prices", 1),
+    ("researchers identified protein linked neurodegeneration potential therapeutic target alzheimer", 1),
+    ("department labor released quarterly productivity report showing output per hour increased", 1),
+    ("election officials confirmed voter registration deadline extended technical difficulties website", 1),
+    ("city announced plans pedestrianize downtown streets reduce vehicle traffic improve air quality", 1),
+    ("federal reserve published report household debt service ratio remained historically low level", 1),
+    ("university hospital launched clinical trial testing immunotherapy combination advanced melanoma", 1),
+    ("department agriculture released crop production forecast corn soybean harvest season estimates", 1),
+    ("city health department launched free vaccination clinic flu season community centres scheduled", 1),
+    ("federal communications commission proposed new rules broadband providers network neutrality", 1),
+    ("researchers discovered mechanism antibiotic resistance spread bacteria horizontal gene transfer", 1),
+    ("mayor announced budget proposal increasing police department funding community outreach programs", 1),
+    ("central bank published working paper analyzing inflation expectations household survey data", 1),
+    ("department energy released report renewable energy now cheaper fossil fuels most regions", 1),
+    ("university study found air pollution exposure linked cognitive decline elderly population", 1),
+    ("city council rejected proposal increase parking fees downtown business district opposition", 1),
+    ("federal reserve vice chair gave speech outlining risks financial stability crypto assets", 1),
+]
+
+import pandas as pd
+import numpy as np
+from sklearn.model_selection import train_test_split
+
+
+def get_fallback_dataframe() -> pd.DataFrame:
+    """Return the full fallback dataset as a DataFrame."""
+    texts, labels = zip(*FALLBACK_TEXTS)
+    return pd.DataFrame({"text": list(texts), "label": list(labels)})
+
+
+def get_fallback_splits(seed: int = 42):
+    """
+    Return (df_train, df_val, df_test) from fallback data.
+    Uses the same stratified split strategy as prepare_data.py.
+    """
+    df = get_fallback_dataframe()
+    df_trainval, df_test = train_test_split(
+        df, test_size=0.15, stratify=df["label"], random_state=seed
+    )
+    df_train, df_val = train_test_split(
+        df_trainval, test_size=0.15, stratify=df_trainval["label"], random_state=seed
+    )
+    return df_train.reset_index(drop=True), df_val.reset_index(drop=True), df_test.reset_index(drop=True)
